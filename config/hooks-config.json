@@ -1,0 +1,194 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Vietnam Criminal Law Advisor Hooks Configuration",
+  "description": "Configuration for lifecycle hooks and event handling in the skill system",
+  "version": "1.0.0",
+  "hooks": {
+    "pre_analysis": {
+      "enabled": true,
+      "priority": 1,
+      "handler": "hooks/pre_analysis.py",
+      "description": "Validate incoming analysis requests and initialize context",
+      "configuration": {
+        "validation_rules": [
+          {
+            "rule": "request_completeness",
+            "description": "Verify all required fields present in request",
+            "severity": "error",
+            "action": "return_error"
+          },
+          {
+            "rule": "article_validity",
+            "description": "Verify Penal Code/CPC article references are valid",
+            "severity": "warning",
+            "action": "flag_for_verification"
+          },
+          {
+            "rule": "fact_pattern_coherence",
+            "description": "Check fact pattern for logical consistency",
+            "severity": "info",
+            "action": "log_only"
+          }
+        ],
+        "context_initialization": {
+          "load_references": true,
+          "load_templates": false,
+          "initialize_tracking": true
+        }
+      }
+    },
+    "post_analysis": {
+      "enabled": true,
+      "priority": 1,
+      "handler": "hooks/post_analysis.py",
+      "description": "Validate analysis output and ensure quality standards",
+      "configuration": {
+        "validation_rules": [
+          {
+            "rule": "standing_disclaimer",
+            "description": "Ensure disclaimer present in substantive responses",
+            "severity": "critical",
+            "action": "add_if_missing"
+          },
+          {
+            "rule": "citation_format",
+            "description": "Verify article citations follow standard format",
+            "severity": "error",
+            "action": "flag_and_warn"
+          },
+          {
+            "rule": "completeness",
+            "description": "Ensure all analysis sections complete",
+            "severity": "error",
+            "action": "return_incomplete"
+          },
+          {
+            "rule": "currency_flags",
+            "description": "Ensure verification flags where needed",
+            "severity": "warning",
+            "action": "add_if_applicable"
+          }
+        ],
+        "quality_checks": {
+          "min_quality_score": 0.8,
+          "check_reasoning_coherence": true,
+          "check_evidence_citations": true,
+          "check_conclusion_alignment": true
+        }
+      }
+    },
+    "on_reference_load": {
+      "enabled": true,
+      "priority": 2,
+      "handler": "hooks/on_reference_load.py",
+      "description": "Process and validate reference files when loaded into context",
+      "configuration": {
+        "validation": {
+          "check_file_integrity": true,
+          "check_format_consistency": true,
+          "extract_key_concepts": true
+        },
+        "caching": {
+          "enabled": true,
+          "ttl": 3600,
+          "invalidate_on_change": true
+        }
+      }
+    },
+    "on_error": {
+      "enabled": true,
+      "priority": 1,
+      "handler": "hooks/on_error.py",
+      "description": "Handle errors gracefully with appropriate fallbacks",
+      "configuration": {
+        "error_handling": {
+          "log_errors": true,
+          "return_fallback_response": true,
+          "notify_user": true
+        },
+        "fallback_strategies": {
+          "analysis_failure": "return_framework_only",
+          "reference_load_failure": "use_cached_version",
+          "tool_failure": "continue_without_tool"
+        }
+      }
+    },
+    "on_disclaimer_required": {
+      "enabled": true,
+      "priority": 1,
+      "handler": "hooks/on_disclaimer_required.py",
+      "description": "Ensure standing disclaimer is included in all substantive responses",
+      "configuration": {
+        "disclaimer_text": "This analysis provides general educational and analytical information only. It is not legal advice and does not substitute for consultation with qualified legal counsel. For decisions with legal consequences, consult with a qualified professional licensed in Vietnam and verify current statutory and guidance sources.",
+        "placement": "before_conclusion",
+        "format": "blockquote",
+        "required_contexts": ["substantive_analysis", "legal_opinion", "elements_analysis", "sentencing_analysis"]
+      }
+    },
+    "on_currency_verification": {
+      "enabled": true,
+      "priority": 2,
+      "handler": "hooks/on_currency_verification.py",
+      "description": "Flag when statutory verification is needed",
+      "configuration": {
+        "verification_rules": [
+          {
+            "condition": "article_amended_after_2017",
+            "flag_text": "Currency verification required: {article} — Confirm current text and any relevant judicial guidance."
+          },
+          {
+            "condition": "value_threshold_reference",
+            "flag_text": "Currency verification required: Value thresholds defined by government regulations — Verify current decree."
+          },
+          {
+            "condition": "supreme_court_guidance_referenced",
+            "flag_text": "Currency verification required: {guidance} — Confirm current version and applicability."
+          }
+        ],
+        "flag_placement": "end_of_section",
+        "flag_format": "**Currency verification:** {flag_text}"
+      }
+    }
+  },
+  "events": {
+    "skill_triggered": {
+      "handlers": ["log_trigger", "update_usage_stats"]
+    },
+    "reference_accessed": {
+      "handlers": ["log_access", "update_reference_stats"]
+    },
+    "tool_invoked": {
+      "handlers": ["log_invocation", "measure_performance"]
+    },
+    "quality_check_failed": {
+      "handlers": ["log_failure", "trigger_review"]
+    },
+    "analysis_completed": {
+      "handlers": ["log_completion", "update_success_stats"]
+    }
+  },
+  "state_management": {
+    "enabled": true,
+    "configuration": {
+      "tracking": {
+        "session_id": "auto_generate",
+        "request_id": "auto_generate",
+        "timestamp": "auto_generate"
+      },
+      "persistence": {
+        "save_to_memory": true,
+        "memory_key": "vietnam_criminal_law_usage",
+        "retention_days": 30
+      }
+    }
+  },
+  "error_recovery": {
+    "max_retries": 3,
+    "retry_delay_ms": 1000,
+    "fallback_responses": {
+      "analysis_failure": "Analysis framework available, but specific analysis could not be completed. Please verify request and try again.",
+      "reference_unavailable": "Reference file temporarily unavailable. Using cached version if available.",
+      "tool_unavailable": "Tool currently unavailable. Analysis proceeding without tool assistance."
+    }
+  }
+}

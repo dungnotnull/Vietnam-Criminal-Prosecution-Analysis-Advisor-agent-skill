@@ -1,0 +1,199 @@
+{
+  "skill": {
+    "name": "vietnam-criminal-law-advisor",
+    "version": "1.0.0",
+    "type": "domain-analysis",
+    "category": "legal-practice-support",
+    "description": "Comprehensive structured analysis and issue-spotting for Vietnamese criminal prosecution matters under Penal Code 2015 (amended 2017) and Criminal Procedure Code 2015.",
+    "author": "Claude Code Skill System",
+    "created": "2026-08-04",
+    "compatibility": {
+      "claude_code": true,
+      "claude_ai": true,
+      "minimum_version": "4.5"
+    },
+    "metadata": {
+      "domain": "Vietnamese Criminal Law",
+      "sub_domains": [
+        "penal_code_analysis",
+        "criminal_procedure_code_analysis",
+        "elements_analysis",
+        "sentencing_analysis",
+        "memo_drafting"
+      ],
+      "target_users": [
+        "licensed_vietnamese_legal_professionals",
+        "prosecutors",
+        "defense_counsel",
+        "legal_researchers"
+      ],
+      "languages": ["Vietnamese", "English"],
+      "jurisdiction": "Vietnam",
+      "disclaimer_required": true
+    }
+  },
+  "entry_point": {
+    "skill_file": "SKILL.md",
+    "priority": 1,
+    "trigger_conditions": {
+      "keywords": [
+        "vietnam criminal law",
+        "penal code",
+        "criminal procedure",
+        "vietnamese prosecution",
+        "legal memo",
+        "crime analysis",
+        "offense elements",
+        "sentencing",
+        "cpc",
+        "vietnamese legal"
+      ],
+      "contexts": [
+        "criminal_matter_analysis",
+        "legal_research_vietnam",
+        "procedural_compliance",
+        "issue_spotting"
+      ]
+    }
+  },
+  "sub_skills": [
+    {
+      "name": "issue-spotting",
+      "description": "Structured issue-spotting aligned to Penal Code chapters and offense elements",
+      "entry": "references/elements-analysis.md",
+      "trigger_when": ["analyzing criminal offenses", "identifying legal issues"]
+    },
+    {
+      "name": "procedural-analysis",
+      "description": "Criminal Procedure Code stage evaluation and compliance checking",
+      "entry": "references/criminal-procedure-code.md",
+      "trigger_when": ["procedural questions", "CPC compliance", "investigation/prosecution/trial stages"]
+    },
+    {
+      "name": "memo-drafting",
+      "description": "IRAC-style legal memo and structured document generation",
+      "entry": "references/memo-templates.md",
+      "trigger_when": ["drafting legal memos", "structured analysis documents", "opinion letters"]
+    },
+    {
+      "name": "sentencing-analysis",
+      "description": "Aggravating and mitigating circumstance assessment for sentencing",
+      "entry": "references/sentencing-guidelines.md",
+      "trigger_when": ["sentencing questions", "penalty assessment", "aggravating/mitigating factors"]
+    }
+  ],
+  "resources": {
+    "references": [
+      "references/penal-code-2015.md",
+      "references/criminal-procedure-code.md",
+      "references/elements-analysis.md",
+      "references/sentencing-guidelines.md",
+      "references/memo-templates.md",
+      "references/procedural-checklists.md"
+    ],
+    "templates": [
+      "assets/templates/legal-memo.md",
+      "assets/templates/opinion-letter.md",
+      "assets/templates/procedural-compliance.md"
+    ],
+    "schemas": [
+      "assets/schemas/elements-analysis.json",
+      "assets/schemas/sentencing-analysis.json",
+      "assets/schemas/procedural-compliance.json"
+    ]
+  },
+  "hooks": {
+    "pre_analysis": {
+      "enabled": true,
+      "handler": "hooks/pre_analysis.py",
+      "description": "Validate request and initialize context before analysis"
+    },
+    "post_analysis": {
+      "enabled": true,
+      "handler": "hooks/post_analysis.py",
+      "description": "Validate output, ensure disclaimer inclusion, and format results"
+    },
+    "on_reference_load": {
+      "enabled": true,
+      "handler": "hooks/on_reference_load.py",
+      "description": "Process and validate reference files when loaded"
+    },
+    "on_error": {
+      "enabled": true,
+      "handler": "hooks/on_error.py",
+      "description": "Handle errors gracefully with appropriate fallbacks"
+    }
+  },
+  "tools": [
+    {
+      "name": "analyze_elements",
+      "description": "Systematic elements-of-the-offense analysis using civil-law framework",
+      "input_schema": "assets/schemas/elements-analysis.json",
+      "output_schema": "assets/schemas/elements-analysis-output.json",
+      "handler": "tools/analyze_elements.py"
+    },
+    {
+      "name": "assess_sentencing",
+      "description": "Evaluate aggravating and mitigating circumstances for sentencing determination",
+      "input_schema": "assets/schemas/sentencing-analysis.json",
+      "output_schema": "assets/schemas/sentencing-analysis-output.json",
+      "handler": "tools/assess_sentencing.py"
+    },
+    {
+      "name": "check_procedural_compliance",
+      "description": "Systematic procedural compliance checking by CPC stage",
+      "input_schema": "assets/schemas/procedural-compliance.json",
+      "output_schema": "assets/schemas/procedural-compliance-output.json",
+      "handler": "tools/check_procedural_compliance.py"
+    },
+    {
+      "name": "draft_memo",
+      "description": "Generate IRAC-style legal memoranda using predefined templates",
+      "input_schema": "assets/schemas/memo-draft.json",
+      "output_schema": "assets/schemas/memo-draft-output.json",
+      "handler": "tools/draft_memo.py"
+    }
+  ],
+  "quality_assurance": {
+    "required_checks": [
+      "disclaimer_included",
+      "citations_verified",
+      "currency_flags_present",
+      "structure_consistent"
+    ],
+    "validation_rules": [
+      {
+        "rule": "standing_disclaimer",
+        "description": "Every substantive response must include the standing disclaimer",
+        "severity": "critical"
+      },
+      {
+        "rule": "article_citation_format",
+        "description": "All Penal Code and CPC article citations must follow standard format",
+        "severity": "error"
+      },
+      {
+        "rule": "currency_verification",
+        "description": "Flag when statutory verification is needed",
+        "severity": "warning"
+      },
+      {
+        "rule": "elements_completeness",
+        "description": "Elements analysis must address all required elements",
+        "severity": "error"
+      }
+    ]
+  },
+  "configuration": {
+    "default_output_format": "markdown",
+    "include_reasoning": true,
+    "verbose_citations": true,
+    "cross_reference_enabled": true,
+    "currency_checking": "warning"
+  },
+  "dependencies": {
+    "python_version": ">=3.8",
+    "required_packages": [],
+    "optional_packages": []
+  }
+}

@@ -1,0 +1,582 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Vietnam Criminal Law Advisor Tools Schema",
+  "description": "JSON schemas for tool input/output validation",
+  "version": "1.0.0",
+  "tools": {
+    "analyze_elements": {
+      "input": {
+        "type": "object",
+        "required": ["offense_article", "fact_pattern"],
+        "properties": {
+          "offense_article": {
+            "type": "object",
+            "required": ["number", "name"],
+            "properties": {
+              "number": {
+                "type": "string",
+                "description": "Penal Code article number (e.g., '123')"
+              },
+              "name": {
+                "type": "string",
+                "description": "Name of the offense in Vietnamese and English"
+              },
+              "year": {
+                "type": "string",
+                "default": "2015",
+                "description": "Penal Code year (2015 amended 2017)"
+              }
+            }
+          },
+          "fact_pattern": {
+            "type": "object",
+            "required": ["summary"],
+            "properties": {
+              "summary": {
+                "type": "string",
+                "description": "Narrative summary of facts"
+              },
+              "actor": {
+                "type": "object",
+                "properties": {
+                  "name": {"type": "string"},
+                  "position": {"type": "string"},
+                  "age": {"type": "number"}
+                }
+              },
+              "victim": {
+                "type": "object",
+                "properties": {
+                  "name": {"type": "string"},
+                  "age": {"type": "number"},
+                  "vulnerability_factors": {"type": "array", "items": {"type": "string"}}
+                }
+              },
+              "act": {
+                "type": "string",
+                "description": "Description of the criminal act"
+              },
+              "consequence": {
+                "type": "string",
+                "description": "Description of consequences/harm caused"
+              },
+              "value": {
+                "type": "object",
+                "properties": {
+                  "amount": {"type": "number"},
+                  "currency": {"type": "string"},
+                  "description": {"type": "string"}
+                }
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {"type": "string"},
+                    "description": {"type": "string"}
+                  }
+                }
+              }
+            }
+          },
+          "analysis_options": {
+            "type": "object",
+            "properties": {
+              "include_qualifying_circumstances": {
+                "type": "boolean",
+                "default": true
+              },
+              "include_sentencing_analysis": {
+                "type": "boolean",
+                "default": false
+              },
+              "output_format": {
+                "type": "string",
+                "enum": ["structured", "narrative", "both"],
+                "default": "structured"
+              }
+            }
+          }
+        }
+      },
+      "output": {
+        "type": "object",
+        "required": ["offense_established", "elements_analysis"],
+        "properties": {
+          "offense_established": {
+            "type": "boolean",
+            "description": "Whether all required elements are satisfied"
+          },
+          "elements_analysis": {
+            "type": "object",
+            "properties": {
+              "subjective_element": {
+                "type": "object",
+                "properties": {
+                  "required": {"type": "string"},
+                  "found": {"type": "boolean"},
+                  "evidence": {"type": "array", "items": {"type": "string"}},
+                  "gaps": {"type": "array", "items": {"type": "string"}}
+                }
+              },
+              "objective_element": {
+                "type": "object",
+                "properties": {
+                  "act": {"type": "object"},
+                  "consequence": {"type": "object"},
+                  "causation": {"type": "object"}
+                }
+              },
+              "subject_of_offense": {
+                "type": "object",
+                "properties": {
+                  "social_relation": {"type": "string"},
+                  "direct_object": {"type": "string"},
+                  "indirect_object": {"type": "string"}
+                }
+              },
+              "objective_of_offense": {
+                "type": "object",
+                "properties": {
+                  "direct_purpose": {"type": "string"},
+                  "indirect_purpose": {"type": "string"}
+                }
+              }
+            }
+          },
+          "qualifying_circumstances": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "circumstance": {"type": "string"},
+                "present": {"type": "boolean"},
+                "evidence": {"type": "string"}
+              }
+            }
+          },
+          "penalty_bracket": {
+            "type": "object",
+            "properties": {
+              "base_range": {"type": "string"},
+              "applicable_bracket": {"type": "string"},
+              "qualifying_factors": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "gaps_identified": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "currency_verification_flags": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "disclaimer": {
+            "type": "string",
+            "description": "Standing disclaimer text"
+          }
+        }
+      }
+    },
+    "assess_sentencing": {
+      "input": {
+        "type": "object",
+        "required": ["penalty_bracket", "aggravating_circumstances", "mitigating_circumstances"],
+        "properties": {
+          "penalty_bracket": {
+            "type": "object",
+            "required": ["lower_bound", "upper_bound", "punishment_type"],
+            "properties": {
+              "lower_bound": {
+                "oneOf": [
+                  {"type": "number"},
+                  {"type": "string"}
+                ]
+              },
+              "upper_bound": {
+                "oneOf": [
+                  {"type": "number"},
+                  {"type": "string"}
+                ]
+              },
+              "punishment_type": {
+                "type": "string",
+                "enum": ["imprisonment", "non_custodial_reform", "life_imprisonment", "death_penalty", "fine"]
+              }
+            }
+          },
+          "aggravating_circumstances": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "circumstance": {"type": "string"},
+                "article_reference": {"type": "string"},
+                "present": {"type": "boolean"},
+                "weight": {
+                  "type": "string",
+                  "enum": ["high", "medium", "low"],
+                  "default": "medium"
+                },
+                "evidence": {"type": "string"}
+              }
+            }
+          },
+          "mitigating_circumstances": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "circumstance": {"type": "string"},
+                "article_reference": {"type": "string"},
+                "present": {"type": "boolean"},
+                "weight": {
+                  "type": "string",
+                  "enum": ["high", "medium", "low"],
+                  "default": "medium"
+                },
+                "evidence": {"type": "string"}
+              }
+            }
+          },
+          "offender_characteristics": {
+            "type": "object",
+            "properties": {
+              "age": {"type": "number"},
+              "first_time_offender": {"type": "boolean"},
+              "recidivism_status": {"type": "string"},
+              "position": {"type": "string"},
+              "disability": {"type": "boolean"},
+              "pregnant_or_infant_care": {"type": "boolean"}
+            }
+          }
+        }
+      },
+      "output": {
+        "type": "object",
+        "required": ["sentencing_recommendation"],
+        "properties": {
+          "sentencing_recommendation": {
+            "type": "object",
+            "properties": {
+              "position_within_bracket": {
+                "type": "string",
+                "enum": ["low_end", "mid_range", "high_end"]
+              },
+              "specific_sentence": {"type": "string"},
+              "reasoning": {"type": "string"}
+            }
+          },
+          "aggravating_factors_applied": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "mitigating_factors_applied": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "net_balance": {
+            "type": "string",
+            "description": "Summary of aggravating vs mitigating balance"
+          },
+          "supplementary_punishments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {"type": "string"},
+                "description": {"type": "string"}
+              }
+            }
+          },
+          "suspension_consideration": {
+            "type": "object",
+            "properties": {
+              "eligible": {"type": "boolean"},
+              "reasoning": {"type": "string"}
+            }
+          },
+          "currency_verification_flags": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "disclaimer": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "check_procedural_compliance": {
+      "input": {
+        "type": "object",
+        "required": ["procedural_stage", "available_facts"],
+        "properties": {
+          "procedural_stage": {
+            "type": "string",
+            "enum": ["investigation", "prosecution", "trial", "execution", "all"],
+            "description": "Current CPC stage for compliance checking"
+          },
+          "available_facts": {
+            "type": "object",
+            "properties": {
+              "initiation_decision": {
+                "type": "object",
+                "properties": {
+                  "issued": {"type": "boolean"},
+                  "date": {"type": "string"},
+                  "legal_qualification": {"type": "string"}
+                }
+              },
+              "detention": {
+                "type": "object",
+                "properties": {
+                  "occurred": {"type": "boolean"},
+                  "duration_hours": {"type": "number"},
+                  "prosecutor_approval": {"type": "boolean"},
+                  "grounds_documented": {"type": "boolean"}
+                }
+              },
+              "search": {
+                "type": "object",
+                "properties": {
+                  "conducted": {"type": "boolean"},
+                  "warrant_obtained": {"type": "boolean"},
+                  "emergency_exception": {"type": "boolean"},
+                  "within_scope": {"type": "boolean"}
+                }
+              },
+              "interrogation": {
+                "type": "object",
+                "properties": {
+                  "counsel_present": {"type": "boolean"},
+                  "rights_explained": {"type": "boolean"},
+                  "voluntary_confession": {"type": "boolean"},
+                  "translation_provided": {"type": "boolean"}
+                }
+              },
+              "expertise": {
+                "type": "object",
+                "properties": {
+                  "ordered": {"type": "boolean"},
+                  "expert_qualified": {"type": "boolean"},
+                  "methodology_proper": {"type": "boolean"},
+                  "parties_notified": {"type": "boolean"}
+                }
+              },
+              "indictment": {
+                "type": "object",
+                "properties": {
+                  "filed": {"type": "boolean"},
+                  "all_elements_included": {"type": "boolean"},
+                  "legal_qualification_correct": {"type": "boolean"},
+                  "evidence_list_included": {"type": "boolean"}
+                }
+              },
+              "trial": {
+                "type": "object",
+                "properties": {
+                  "accused_present": {"type": "boolean"},
+                  "evidence_presentation_permitted": {"type": "boolean"},
+                  "cross_examination_allowed": {"type": "boolean"},
+                  "final_arguments_heard": {"type": "boolean"},
+                  "judgment_open_court": {"type": "boolean"}
+                }
+              }
+            }
+          },
+          "analysis_options": {
+            "type": "object",
+            "properties": {
+              "check_rights_protections": {
+                "type": "boolean",
+                "default": true
+              },
+              "identify_remedial_measures": {
+                "type": "boolean",
+                "default": true
+              }
+            }
+          }
+        }
+      },
+      "output": {
+        "type": "object",
+        "required": ["compliance_assessment"],
+        "properties": {
+          "compliance_assessment": {
+            "type": "object",
+            "properties": {
+              "overall_status": {
+                "type": "string",
+                "enum": ["compliant", "mostly_compliant", "non_compliant", "critical_violations"]
+              },
+              "requirements_checked": {"type": "number"},
+              "compliant_count": {"type": "number"},
+              "non_compliant_count": {"type": "number"}
+            }
+          },
+          "violations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "requirement": {"type": "string"},
+                "cpc_article": {"type": "string"},
+                "description": {"type": "string"},
+                "severity": {
+                  "type": "string",
+                  "enum": ["critical", "major", "minor"]
+                },
+                "remedial_measure": {"type": "string"},
+                "recommendation": {"type": "string"}
+              }
+            }
+          },
+          "rights_protections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "right": {"type": "string"},
+                "cpc_article": {"type": "string"},
+                "protected": {"type": "boolean"},
+                "evidence": {"type": "string"}
+              }
+            }
+          },
+          "remedial_actions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {"type": "string"},
+                "responsible_party": {"type": "string"},
+                "timeline": {"type": "string"},
+                "priority": {"type": "string"}
+              }
+            }
+          },
+          "appeal_complaint_opportunities": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "currency_verification_flags": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "disclaimer": {
+            "type": "string"}
+        }
+      }
+    },
+    "draft_memo": {
+      "input": {
+        "type": "object",
+        "required": ["memo_type", "issue"],
+        "properties": {
+          "memo_type": {
+            "type": "string",
+            "enum": ["legal_memo", "opinion_letter", "procedural_compliance", "research_memo"]
+          },
+          "issue": {
+            "type": "string",
+            "description": "Precise legal question"
+          },
+          "rule": {
+            "type": "object",
+            "properties": {
+              "primary_authority": {
+                "type": "object",
+                "properties": {
+                  "article": {"type": "string"},
+                  "code": {"type": "string"},
+                  "description": {"type": "string"}
+                }
+              },
+              "secondary_authority": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "source": {"type": "string"},
+                    "holding": {"type": "string"}
+                  }
+                }
+              }
+            }
+          },
+          "analysis": {
+            "type": "object",
+            "properties": {
+              "elements_analysis": {"type": "object"},
+              "qualifying_circumstances": {"type": "array"},
+              "aggravating_mitigating": {"type": "array"},
+              "procedural_considerations": {"type": "array"}
+            }
+          },
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "to": {"type": "string"},
+              "from": {"type": "string"},
+              "date": {"type": "string"},
+              "re": {"type": "string"}
+            }
+          },
+          "output_options": {
+            "type": "object",
+            "properties": {
+              "include_executive_summary": {
+                "type": "boolean",
+                "default": false
+              },
+              "include_recommendations": {
+                "type": "boolean",
+                "default": true
+              },
+              "format": {
+                "type": "string",
+                "enum": ["markdown", "html"],
+                "default": "markdown"
+              }
+            }
+          }
+        }
+      },
+      "output": {
+        "type": "object",
+        "required": ["memo_document"],
+        "properties": {
+          "memo_document": {
+            "type": "string",
+            "description": "Formatted legal memo document"
+          },
+          "structure_verification": {
+            "type": "object",
+            "properties": {
+              "issue_present": {"type": "boolean"},
+              "rule_present": {"type": "boolean"},
+              "analysis_present": {"type": "boolean"},
+              "conclusion_present": {"type": "boolean"},
+              "disclaimer_present": {"type": "boolean"}
+            }
+          },
+          "quality_checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "check": {"type": "string"},
+                "passed": {"type": "boolean"},
+                "message": {"type": "string"}
+              }
+            }
+          },
+          "word_count": {
+            "type": "number"}
+        }
+      }
+    }
+  }
+}

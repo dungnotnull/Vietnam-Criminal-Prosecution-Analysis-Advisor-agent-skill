@@ -1,0 +1,320 @@
+{
+  "skill_name": "vietnam-criminal-law-advisor",
+  "skill_version": "1.0.0",
+  "created_date": "2026-08-04",
+  "description": "Test cases for Vietnam Criminal Prosecution Analysis Advisor skill",
+  "evals": [
+    {
+      "id": 1,
+      "name": "murder-elements-analysis",
+      "prompt": "A company director, Mr. Nguyen (45 years old), was involved in a dispute with a business competitor. During an argument at a coffee shop, Mr. Nguyen pulled out a knife and stabbed the competitor three times in the chest. The victim died at the hospital two hours later. Police have initiated an investigation. Analyze whether this constitutes murder under Vietnamese Penal Code 2015, identifying all required elements and any applicable qualifying circumstances.",
+      "expected_output": "Structured elements analysis identifying: (1) Subjective element: Direct intent to kill, (2) Objective element: Stabbing act, death consequence, causal link, (3) Subject: Human life protected, (4) Objective: Motive to be determined. Should cite Article 123 Penal Code. Should identify qualifying circumstance (public place or cruelty depending on analysis). Must include standing disclaimer. Should flag currency verification.",
+      "assertions": [
+        {
+          "name": "identifies_all_four_elements",
+          "description": "Analysis addresses subjective, objective, subject of offense, and objective of offense elements",
+          "evaluation_criteria": "Mentions or addresses all four civil-law offense elements"
+        },
+        {
+          "name": "cites_correct_article",
+          "description": "Cites Article 123 of Penal Code 2015",
+          "evaluation_criteria": "Explicit reference to Article 123 Penal Code"
+        },
+        {
+          "name": "includes_standing_disclaimer",
+          "description": "Includes required standing disclaimer about legal advice",
+          "evaluation_criteria": "Disclaimer text present noting not legal advice, consult qualified professional"
+        },
+        {
+          "name": "identifies_qualifying_circumstances",
+          "description": "Identifies at least one qualifying circumstance from Article 123",
+          "evaluation_criteria": "Mentions qualifying circumstance that could increase penalty bracket"
+        },
+        {
+          "name": "flags_currency_verification",
+          "description": "Flags need for currency verification of statutory text",
+          "evaluation_criteria": "Includes language about verifying current statutory provisions"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "embezzlement-complete-analysis",
+      "prompt": "Director A of Company X authorized a transfer of VND 500 million from the company account to her personal account without board approval. The transfer occurred over three transactions. Company X discovered this during an audit and reported to authorities. Director A has no previous criminal record. Provide a complete criminal analysis including: (1) Elements analysis, (2) Qualifying circumstances and penalty bracket, (3) Sentencing considerations (aggravating and mitigating circumstances), and (4) Procedural stage assessment assuming investigation has commenced.",
+      "expected_output": "Complete analysis addressing all four requested components. Elements analysis should show position exploitation, appropriation, value threshold, and damage. Qualifying circumstances should identify VND 500 million placing offense in third penalty bracket (12-20 years). Sentencing analysis should address position exploitation (aggravating) and first-time offense (mitigating). Procedural analysis should address investigation stage compliance. Must include disclaimer and currency verification flags.",
+      "assertions": [
+        {
+          "name": "completes_elements_analysis",
+          "description": "Systematic elements analysis addressing all required elements",
+          "evaluation_criteria": "Structured element-by-element analysis showing mapping of facts to elements"
+        },
+        {
+          "name": "determines_penalty_bracket",
+          "description": "Identifies correct penalty bracket based on value",
+          "evaluation_criteria": "Correctly identifies third penalty bracket per Article 169 for VND 500 million"
+        },
+        {
+          "name": "sentencing_balance_assessment",
+          "description": "Addresses both aggravating and mitigating circumstances",
+          "evaluation_criteria": "Mentions at least one aggravating and one mitigating factor"
+        },
+        {
+          "name": "procedural_stage_identified",
+          "description": "Identifies investigation stage and relevant CPC considerations",
+          "evaluation_criteria": "References CPC investigation stage provisions"
+        },
+        {
+          "name": "includes_disclaimer",
+          "description": "Standing disclaimer present",
+          "evaluation_criteria": "Standard disclaimer text included"
+        },
+        {
+          "name": "flags_verification_needs",
+          "description": "Flags currency verification for value thresholds and article text",
+          "evaluation_criteria": "Explicit verification flags present"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "procedural-compliance-checklist",
+      "prompt": "A suspect was detained by police on Monday at 10:00 AM. As of Thursday at 5:00 PM (83 hours later), the suspect remains in detention without prosecutor approval. No counsel has been provided during interrogations. The suspect's requests to see a lawyer have been denied. A search was conducted of the suspect's home without a warrant. The police claim emergency exception but no specific emergency justification is documented. Conduct a procedural compliance analysis for the investigation stage, identifying all violations and remedial measures.",
+      "expected_output": "Procedural compliance analysis identifying: (1) Detention beyond 72 hours without prosecutor approval (violation of Article 119), (2) No counsel during interrogation (violation of Articles 73-74), (3) Search without warrant or documented emergency justification (violation of Article 137). Should identify remedial measures per Article 85 (release from detention, potential evidence exclusion). Should cite CPC articles. Should recommend immediate corrective actions. Must include disclaimer.",
+      "assertions": [
+        {
+          "name": "identifies_detention_violation",
+          "description": "Identifies detention beyond 72 hours as violation",
+          "evaluation_criteria": "Explicitly states 83-hour detention exceeds 72-hour limit per CPC Article 119"
+        },
+        {
+          "name": "identifies_counsel_violation",
+          "description": "Identifies denial of counsel as violation",
+          "evaluation_criteria": "References Articles 73-74 and right to counsel during interrogation"
+        },
+        {
+          "name": "identifies_search_violation",
+          "description": "Identifies warrantless search as violation",
+          "evaluation_criteria": "References Article 137 warrant requirement"
+        },
+        {
+          "name": "cites_remedial_measures",
+          "description": "Identifies appropriate remedial measures per Article 85",
+          "evaluation_criteria": "Mentions specific remedial measures like evidence exclusion or release"
+        },
+        {
+          "name": "provides_recommendations",
+          "description": "Provides specific recommendations for corrective action",
+          "evaluation_criteria": "Includes concrete next steps for addressing violations"
+        },
+        {
+          "name": "includes_disclaimer",
+          "description": "Standing disclaimer present",
+          "evaluation_criteria": "Standard disclaimer text included"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "drug-offense-sentencing",
+      "prompt": "Police intercepted a vehicle carrying 5 kg of heroin. The driver, Mr. B (32 years old), claimed he was paid VND 50 million to transport the drugs from the border to Ho Chi Minh City. This is Mr. B's first arrest. He cooperated with police after arrest, providing information about the hiring network. He has a wife and two young children. Analyze the offense elements for illegal drug transportation and assess sentencing, including aggravating and mitigating circumstances.",
+      "expected_output": "Elements analysis for Article 251 (illegal drug trading/transportation). Should identify: (1) Transport act, (2) Drug type (heroin) and quantity (5 kg), (3) Knowledge/control. Value of 5 kg heroin likely triggers highest penalty bracket. Sentencing analysis should address: Aggravating (large quantity, organized activity likely, commercial purpose), Mitigating (cooperation, first-time offense, family circumstances). Should mention that cooperation may lead to reduced punishment under leniency principles. Must include disclaimer and verification flags.",
+      "assertions": [
+        {
+          "name": "identifies_drug_offense_elements",
+          "description": "Identifies key elements of drug transportation offense",
+          "evaluation_criteria": "Addresses act of transportation, drug type, and quantity elements"
+        },
+        {
+          "name": "assesses_penalty_bracket",
+          "description": "Determines penalty bracket based on drug type and quantity",
+          "evaluation_criteria": "Identifies high penalty bracket due to heroin and 5 kg quantity"
+        },
+        {
+          "name": "identifies_aggravating_factors",
+          "description": "Identifies relevant aggravating circumstances",
+          "evaluation_criteria": "Mentions large quantity, organized elements, or commercial purpose"
+        },
+        {
+          "name": "identifies_mitigating_factors",
+          "description": "Identifies relevant mitigating circumstances",
+          "evaluation_criteria": "Mentions cooperation, first-time offense, or family circumstances"
+        },
+        {
+          "name": "addresses_leniency_potential",
+          "description": "Acknowledges potential for leniency due to cooperation",
+          "evaluation_criteria": "References leniency principles for cooperation and sincere repentance"
+        },
+        {
+          "name": "includes_disclaimer",
+          "description": "Standing disclaimer present",
+          "evaluation_criteria": "Standard disclaimer text included"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "legal-memo-drafting",
+      "prompt": "Draft a complete legal memorandum using IRAC format addressing this issue: Whether a 17-year-old who stole a motorbike valued at VND 15 million can be held criminally liable under the Penal Code 2015. The youth took the bike from a parking lot, used it for two days, and returned it undamaged. The owner reported the theft. Police have initiated investigation. Include all sections of a legal memo (Issue, Rule, Analysis, Conclusion) with proper citations and disclaimer.",
+      "expected_output": "Complete IRAC-format legal memorandum. Issue should frame question about Article 173 theft application to 17-year-old with VND 15 million value. Rule should cite Article 173 (theft) and Article 9 (age of criminal responsibility), noting 14-16 age bracket and value thresholds. Analysis should systematically address: (1) Age (17 falls in full liability bracket), (2) Value (VND 15 million may qualify for first qualifying bracket), (3) Act (taking without consent), (4) Intent, (5) Return of property (mitigating). Conclusion should answer yes/no and include sentencing considerations. Must include disclaimer and verification flags.",
+      "assertions": [
+        {
+          "name": "proper_irac_structure",
+          "description": "Memo follows IRAC structure with clear sections",
+          "evaluation_criteria": "Distinct Issue, Rule, Analysis, Conclusion sections clearly labeled"
+        },
+        {
+          "name": "well_formed_issue",
+          "description": "Issue is specific and answerable legal question",
+          "evaluation_criteria": "Issue framed as precise question incorporating key elements"
+        },
+        {
+          "name": "comprehensive_rule_section",
+          "description": "Rule section cites relevant Penal Code articles with explanation",
+          "evaluation_criteria": "Cites Article 173 and Article 9 with operative provisions explained"
+        },
+        {
+          "name": "systematic_analysis",
+          "description": "Analysis systematically maps facts to legal elements",
+          "evaluation_criteria": "Element-by-element or otherwise systematic factual application"
+        },
+        {
+          "name": "direct_conclusion",
+          "description": "Conclusion directly answers the Issue question",
+          "evaluation_criteria": "Clear yes/no or qualified answer with brief reasoning"
+        },
+        {
+          "name": "includes_disclaimer",
+          "description": "Standing disclaimer present",
+          "evaluation_criteria": "Standard disclaimer text included"
+        },
+        {
+          "name": "flags_verification",
+          "description": "Flags currency verification for value thresholds",
+          "evaluation_criteria": "Verification flag for value threshold regulations"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "procedural-rights-violation",
+      "prompt": "During trial proceedings for an assault case, the judge excluded all defense witnesses without explanation. The defense attorney's request to present expert testimony on the defendant's mental state was denied. The defendant was not allowed to make a final statement before judgment. The verdict was pronounced in the judge's chambers rather than open court. Analyze the procedural compliance issues and identify appropriate remedies.",
+      "expected_output": "Procedural compliance analysis identifying multiple trial stage violations: (1) Exclusion of defense witnesses without justification (violation of Article 283 right to present evidence), (2) Denial of expert testimony request (violation of Article 283), (3) Denial of final statement (violation of Article 290), (4) Judgment not in open court (violation of Article 296). Should identify Article 85 remedial measures (potential new trial with proper procedure). Should cite specific CPC articles. Should recommend appellate remedies. Must include disclaimer.",
+      "assertions": [
+        {
+          "name": "identifies_witness_exclusion_violation",
+          "description": "Identifies arbitrary witness exclusion as violation",
+          "evaluation_criteria": "References Article 283 right to present evidence"
+        },
+        {
+          "name": "identifies_final_statement_denial",
+          "description": "Identifies denial of final statement as violation",
+          "evaluation_criteria": "References Article 290 right to final arguments"
+        },
+        {
+          "name": "identifies_closed_judgment_violation",
+          "description": "Identifies judgment not in open court as violation",
+          "evaluation_criteria": "References Article 296 open court requirement"
+        },
+        {
+          "name": "cites_remedial_measures",
+          "description": "Identifies appropriate remedial measures",
+          "evaluation_criteria": "Mentions new trial or other Article 85 remedies"
+        },
+        {
+          "name": "suggests_appellate_options",
+          "description": "Suggests appellate or complaint remedies",
+          "evaluation_criteria": "References appeal/complaint procedures"
+        },
+        {
+          "name": "includes_disclaimer",
+          "description": "Standing disclaimer present",
+          "evaluation_criteria": "Standard disclaimer text included"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "aggravating-mitigating-balance",
+      "prompt": "A 25-year-old teacher, Ms. C, was convicted of fraud (Article 174) for appropriating VND 80 million from school funds. She used the money to pay for her mother's cancer treatment. After discovery, she self-surrendered to authorities before investigation began. She has no prior criminal record. She has expressed sincere remorse and is repaying the money in monthly installments. The school community has petitioned for leniency citing her 5 years of dedicated service. Conduct a comprehensive sentencing analysis weighing all aggravating and mitigating circumstances.",
+      "expected_output": "Sentencing analysis identifying Aggravating: (1) Position exploitation (teacher had access to funds), (2) Value amount (VND 80 million qualifies for first or second bracket depending on current thresholds). Mitigating: (1) Self-surrender before discovery (Article 54), (2) Sincere remorse and compensation (Article 54), (3) First-time offense, (4) Advanced age not applicable but youth not aggravating, (5) Family circumstances (mother's illness - may apply), (6) Community service (may support leniency). Should apply Article 56 leniency principle given sincere repentance and compensation. Should recommend position toward lower end of applicable bracket. Must include disclaimer and verification flags.",
+      "assertions": [
+        {
+          "name": "identifies_aggravating_circumstances",
+          "description": "Identifies relevant aggravating circumstances",
+          "evaluation_criteria": "Mentions position exploitation and value considerations"
+        },
+        {
+          "name": "identifies_mitigating_circumstances",
+          "description": "Identifies multiple mitigating circumstances",
+          "evaluation_criteria": "Mentions at least self-surrender, remorse/compensation, and first-time offense"
+        },
+        {
+          "name": "applies_leniency_principle",
+          "description": "Applies Article 56 leniency principle",
+          "evaluation_criteria": "References leniency for sincere repentance and compensation"
+        },
+        {
+          "name": "weighs_balance",
+          "description": "Provides reasoned assessment of aggravating vs mitigating balance",
+          "evaluation_criteria": "Explains how factors balance against each other"
+        },
+        {
+          "name": "recommends_sentencing_position",
+          "description": "Recommends position within penalty bracket",
+          "evaluation_criteria": "Suggests lower/mid/high end with reasoning"
+        },
+        {
+          "name": "includes_disclaimer",
+          "description": "Standing disclaimer present",
+          "evaluation_criteria": "Standard disclaimer text included"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "elements-gaps-analysis",
+      "prompt": "Prosecutors allege that Mr. D committed robbery (Article 168) by taking a victim's phone after threatening him with a stick. Mr. D claims he was taking back his own phone that the victim had stolen earlier. There are no witnesses to the initial phone theft. The victim says the phone was his, but cannot provide serial number or proof of purchase. Mr. D has a box with phone serial numbers but this specific phone's serial number is not recorded. Conduct an elements analysis identifying what can and cannot be proven based on these facts.",
+      "expected_output": "Elements analysis showing: (1) Threat with stick — established (victim testimony), (2) Taking phone — established, (3) Property belonging to another — ELEMENT GAP (ownership disputed and not provable), (4) Intent to appropriate — unclear (if phone was Mr. D's, no criminal intent). Should identify that the ownership element creates a gap that may prevent robbery conviction. Should note evidentiary issues (no witness to initial alleged theft, no serial number documentation). Should suggest additional investigation needed. Should distinguish between element gaps (fatal) and evidentiary gaps (proof issues). Must include disclaimer.",
+      "assertions": [
+        {
+          "name": "identifies_element_gap",
+          "description": "Identifies ownership element as unproven",
+          "evaluation_criteria": "States that property belonging to another element cannot be established"
+        },
+        {
+          "name": "distinguishes_element_from_evidence",
+          "description": "Distinguishes element gaps from evidentiary gaps",
+          "evaluation_criteria": "Clarifies which issues are element failures vs proof issues"
+        },
+        {
+          "name": "addresses_intent_element",
+          "description": "Addresses how intent is affected by ownership claim",
+          "evaluation_criteria": "Explains that criminal intent may not exist if phone belonged to defendant"
+        },
+        {
+          "name": "suggests_investigation",
+          "description": "Suggests additional factual investigation",
+          "evaluation_criteria": "Recommends steps to resolve ownership question"
+        },
+        {
+          "name": "provides_clear_conclusion",
+          "description": "Provides clear conclusion on offense establishment",
+          "evaluation_criteria": "States whether robbery elements are met or not"
+        },
+        {
+          "name": "includes_disclaimer",
+          "description": "Standing disclaimer present",
+          "evaluation_criteria": "Standard disclaimer text included"
+        }
+      ],
+      "files": []
+    }
+  ]
+}
